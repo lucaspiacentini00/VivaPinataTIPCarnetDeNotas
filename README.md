@@ -51,7 +51,7 @@ L'interface et les données enregistrées localement restent accessibles hors li
 
 **Les illustrations chargées depuis des sites externes peuvent toutefois nécessiter une connexion Internet.**
 
-## 🤖 Version Android
+## 🤖 Version Android — APK
 
 Piñata Paradise est également disponible sous forme d'application Android !
 
