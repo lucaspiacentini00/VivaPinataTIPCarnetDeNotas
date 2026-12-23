@@ -144,11 +144,3 @@ Fait par & pour les amoureux de *Viva Piñata*.
 **Bon jardinage !** 🌱
 
 </div>
-
-a
-b
-a
-
-a
-
-a
