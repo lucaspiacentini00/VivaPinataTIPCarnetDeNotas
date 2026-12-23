@@ -58,7 +58,7 @@ Piñata Paradise est également disponible sous forme d'application Android !
 L'application est développée dans Android Studio et utilise une **WebView** pour afficher l'interface web existante. Elle intègre les ressources de l'application afin de permettre son utilisation hors ligne, sans dépendre de la disponibilité du site web.
 
 - **Projet Android Studio :** [`android/`](./android/)
-- **Télécharger l'APK :** [`app-debug.apk`](./android/app/build/outputs/apk/debug/app-debug.apk)
+- **Télécharger l'APK :** ouvre l’onglet [Actions](https://github.com/lucaspiacentini00/VivaPinataTIPCarnetDeNotas/actions), sélectionne la dernière exécution réussie de « Build Android APK », puis télécharge l’artifact `pinata-paradise-debug-apk` dans la section Artifacts. L’artifact est conservé pendant 14 jours.
 - **Configuration minimale :** Android 8.0 (API 26).
 
 Pour installer l'application, télécharge le fichier APK sur ton appareil Android, ouvre-le et autorise l'installation depuis cette source si nécessaire.
@@ -94,13 +94,16 @@ VivaPinataTIPCarnetDeNotas/
     │           ├── java/          # Code Android
     │           ├── res/           # Ressources et icônes
     │           └── AndroidManifest.xml
-    ├── releases/
-    │   └── PinataParadise.apk
+    ├── gradlew / gradlew.bat
+    ├── gradle/
     ├── build.gradle.kts
     ├── settings.gradle.kts
     ├── gradle.properties
+    ├── .gitignore
     └── README.md
 ```
+
+Le workflow [`build-android.yml`](./.github/workflows/build-android.yml) compile automatiquement l’APK debug à chaque push sur `main` et peut aussi être lancé manuellement depuis GitHub Actions.
 
 Les fichiers générés automatiquement par Android Studio, comme `build/` et `.gradle/`, ne sont pas inclus dans le dépôt.
 
