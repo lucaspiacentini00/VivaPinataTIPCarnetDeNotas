@@ -217,6 +217,11 @@
       const promoteButton = g.status === 'visitor' ? `<button class="promote-button" data-promote>Ajouter une Résidente</button>` : '';
       return `<article class="garden-row" data-garden-id="${id}"><div class="garden-thumb">${image}</div><div class="garden-info"><h3>${escapeHtml(s.name)}</h3><small>${g.status === 'resident' ? 'Résidente dans ton jardin' : 'Visiteuse'}</small></div><div class="garden-controls"><div class="qty-control"><button data-qty="-1" aria-label="Diminuer la quantité">−</button><b>${Math.max(1,Number(g.quantity)||1)}</b><button data-qty="1" aria-label="Augmenter la quantité">+</button></div>${residentControls}${promoteButton}<button class="remove-button" data-remove>Retirer</button></div></article>`;
     }).join('') : `<div class="garden-empty"><span>${gardenTab === 'resident' ? '🏡' : '🦋'}</span><h3>${gardenTab === 'resident' ? 'Aucune résidente pour le moment' : 'Aucune visiteuse pour le moment'}</h3><p>Utilise le champ de recherche ci-dessus pour ajouter une piñata découverte.</p><button class="small-button" data-view="collection">Ouvrir la Piñathèque</button></div>`;
+    
+    host.querySelector('[data-view]')?.addEventListener('click', (event) => {
+      setView(event.currentTarget.dataset.view);
+    });
+    
     $$('.garden-row',host).forEach(row => {
       const id = row.dataset.gardenId;
       row.querySelectorAll('[data-qty]').forEach(btn => btn.addEventListener('click', () => { const g=state.garden[id]; g.quantity=Math.max(1,Math.min(999,(Number(g.quantity)||1)+Number(btn.dataset.qty))); saveState(); renderGarden(); }));
