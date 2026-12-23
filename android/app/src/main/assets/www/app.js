@@ -99,6 +99,9 @@
     if (!entries.length) {
       host.className = 'empty-state compact';
       host.innerHTML = '<span>🌱</span><p>Ton jardin attend ses premières piñatas.</p><button class="small-button" data-view="collection">Commencer ma collection</button>';
+      host.querySelector('[data-view]')?.addEventListener('click', (event) => {
+        setView(event.currentTarget.dataset.view);
+      });
       return;
     }
     host.className = 'home-garden-list';
