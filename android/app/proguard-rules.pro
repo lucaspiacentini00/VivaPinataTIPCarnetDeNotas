@@ -1,0 +1,1 @@
+# Piñata Paradise: no custom ProGuard rules required.\n
