@@ -1,14 +1,13 @@
 # Piñata Paradise — Android
 
-Version Android de **Piñata Paradise**, construida con un contenedor Android WebView que carga localmente la misma aplicación HTML/CSS/JavaScript. La interfaz y las funciones parten del proyecto web v13.
+Version Android de **Piñata Paradise**. Le projet Android Studio utilise une WebView pour afficher localement l'application HTML/CSS/JavaScript, sans réécrire son interface.
 
 ## Ouvrir dans Android Studio
 
-1. Décompresse ce dossier.
-2. Ouvre Android Studio.
-3. Choisis **Open** et sélectionne le dossier `PiñataParadise-Android`.
-4. Accepte la synchronisation Gradle et installe les composants SDK proposés si nécessaire.
-5. Lance l'application sur un émulateur ou un appareil Android connecté.
+1. Ouvre Android Studio.
+2. Choisis **Open** et sélectionne le dossier `android`.
+3. Accepte la synchronisation Gradle et installe les composants SDK proposés si nécessaire.
+4. Lance l'application sur un émulateur ou un appareil Android connecté.
 
 Configuration : `minSdk 26`, `compileSdk 36`, Java 17.
 
@@ -16,19 +15,35 @@ Configuration : `minSdk 26`, `compileSdk 36`, Java 17.
 
 Dans Android Studio : **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
 
-L'APK debug sera créé ici :
+L'APK debug est créé ici :
 
 ```text
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-En ligne de commande, depuis ce dossier, après installation de Gradle et du SDK Android :
+En ligne de commande, depuis le dossier `android` :
 
 ```bash
-gradle assembleDebug
+./gradlew assembleDebug
 ```
 
-## Installation sur un Pixel
+Sous Windows :
+
+```bat
+gradlew.bat assembleDebug
+```
+
+## Télécharger une APK compilée
+
+Le dépôt utilise GitHub Actions pour compiler automatiquement une APK debug à chaque push sur la branche `main`.
+
+1. Ouvre l'onglet [Actions](https://github.com/lucaspiacentini00/VivaPinataTIPCarnetDeNotas/actions).
+2. Sélectionne la dernière exécution réussie de **Build Android APK**.
+3. Dans **Artifacts**, télécharge `pinata-paradise-debug-apk`.
+
+Les artifacts sont conservés pendant 14 jours. Cette APK debug sert aux tests et à l'installation personnelle ; elle n'est pas une version signée pour une publication sur Google Play.
+
+## Installation sur Android
 
 Copie `app-debug.apk` sur le téléphone, ouvre le fichier et autorise temporairement l'installation depuis cette source si Android le demande. Tu peux aussi installer depuis Android Studio avec le téléphone connecté en USB et le débogage USB activé.
 
@@ -41,6 +56,6 @@ Copie `app-debug.apk` sur le téléphone, ouvre le fichier et autorise temporair
 - Les images hébergées à l'extérieur peuvent nécessiter une connexion Internet.
 - Le code web peut être modifié dans `assets/www` sans réécrire l'interface en composants Android natifs.
 
-## Note de compilation
+## Fichiers locaux
 
-Le projet source Android Studio est fourni. L'environnement de génération utilisé pour préparer ce paquet ne contient pas Android SDK ni Gradle ; l'APK doit donc être généré par Android Studio ou par un environnement Android configuré.
+Le fichier `local.properties`, les caches Gradle, les dossiers `build/` et les paramètres personnels d'Android Studio sont exclus du dépôt par `.gitignore`. Ils sont recréés localement lors de l'ouverture ou de la compilation du projet.
