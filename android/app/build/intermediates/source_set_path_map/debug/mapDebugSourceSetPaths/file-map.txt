@@ -1,8 +1,0 @@
-com.pinataparadise.app-pngs-0 C:\Users\lucas\Desktop\PinataParadise-Android\app\build\generated\res\pngs\debug
-com.pinataparadise.app-resValues-1 C:\Users\lucas\Desktop\PinataParadise-Android\app\build\generated\res\resValues\debug
-com.pinataparadise.app-updated_navigation_xml-2 C:\Users\lucas\Desktop\PinataParadise-Android\app\build\generated\updated_navigation_xml\debug
-com.pinataparadise.app-packageDebugResources-3 C:\Users\lucas\Desktop\PinataParadise-Android\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.pinataparadise.app-packageDebugResources-4 C:\Users\lucas\Desktop\PinataParadise-Android\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.pinataparadise.app-debug-5 C:\Users\lucas\Desktop\PinataParadise-Android\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.pinataparadise.app-debug-6 C:\Users\lucas\Desktop\PinataParadise-Android\app\src\debug\res
-com.pinataparadise.app-main-7 C:\Users\lucas\Desktop\PinataParadise-Android\app\src\main\res
