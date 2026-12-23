@@ -59,5 +59,3 @@ Copie `app-debug.apk` sur le téléphone, ouvre le fichier et autorise temporair
 ## Fichiers locaux
 
 Le fichier `local.properties`, les caches Gradle, les dossiers `build/` et les paramètres personnels d'Android Studio sont exclus du dépôt par `.gitignore`. Ils sont recréés localement lors de l'ouverture ou de la compilation du projet.
-
-<!-- Test de Ignored Build Step de Vercel -->
