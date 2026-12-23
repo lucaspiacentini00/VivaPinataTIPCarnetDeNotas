@@ -218,7 +218,7 @@
       const image = s.image ? `<img src="${escapeHtml(s.image)}" ${s.imageFallback ? `data-fallback="${escapeHtml(s.imageFallback)}"` : ''} alt="${escapeHtml(s.name)}" loading="lazy"><span class="garden-emoji" hidden>${emojiFor(s.name)}</span>` : `<span class="garden-emoji">${emojiFor(s.name)}</span>`;
       const residentControls = g.status === 'resident' ? `<button class="check-pill ${g.family?'checked':''}" data-toggle="family">♡ Famille ${g.family?'✓':''}</button><button class="check-pill ${g.house?'checked':''}" data-toggle="house">⌂ Maison ${g.house?'✓':''}</button>` : '';
       const promoteButton = g.status === 'visitor' ? `<button class="promote-button" data-promote>Ajouter une Résidente</button>` : '';
-      return `<article class="garden-row" data-garden-id="${id}"><div class="garden-thumb">${image}</div><div class="garden-info"><h3>${escapeHtml(s.name)}</h3><small>${g.status === 'resident' ? 'Résidente dans ton jardin' : 'Visiteuse'}</small></div><div class="garden-controls"><div class="qty-control"><button data-qty="-1" aria-label="Diminuer la quantité">−</button><b>${Math.max(1,Number(g.quantity)||1)}</b><button data-qty="1" aria-label="Augmenter la quantité">+</button></div>${residentControls}${promoteButton}<button class="remove-button" data-remove>Retirer</button></div></article>`;
+      return `<article class="garden-row" data-garden-id="${id}"><div class="garden-thumb">${image}</div><div class="garden-info"><h3>${escapeHtml(s.name)}</h3><small>${g.status === 'resident' ? 'Résidente dans ton jardin' : 'Visiteuse'}</small></div><div class="garden-controls"><div class="qty-control"><button data-qty="-1" aria-label="Diminuer la quantité">−</button><b>${Math.max(1,Number(g.quantity)||1)}</b><button class="garden-info-button" data-info aria-label="Afficher les informations sur ${escapeHtml(s.name)}">Info</button><button data-qty="1" aria-label="Augmenter la quantité">+</button></div>${residentControls}${promoteButton}<button class="remove-button" data-remove>Retirer</button></div></article>`;
     }).join('') : `<div class="garden-empty"><span>${gardenTab === 'resident' ? '🏡' : '🦋'}</span><h3>${gardenTab === 'resident' ? 'Aucune piñata résidente pour le moment' : 'Aucune visiteuse pour le moment'}</h3><p>Utilise le champ de recherche ci-dessus pour ajouter une piñata découverte.</p><button class="small-button" data-view="collection">Ouvrir la Piñathèque</button></div>`;
    
     host.querySelector('[data-view]')?.addEventListener('click', (event) => {
@@ -228,6 +228,7 @@
     $$('.garden-row',host).forEach(row => {
       const id = row.dataset.gardenId;
       row.querySelectorAll('[data-qty]').forEach(btn => btn.addEventListener('click', () => { const g=state.garden[id]; g.quantity=Math.max(1,Math.min(999,(Number(g.quantity)||1)+Number(btn.dataset.qty))); saveState(); renderGarden(); }));
+      row.querySelector('[data-info]')?.addEventListener('click', () => openSpecies(id));
       row.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => { const key=btn.dataset.toggle; state.garden[id][key]=!state.garden[id][key]; saveState(); renderGarden(); }));
       row.querySelector('[data-promote]')?.addEventListener('click', () => {
         const entry = state.garden[id];
