@@ -53,7 +53,7 @@ Piñata Paradise est également disponible sur Android !
 Le projet Android est disponible dans le dossier [`android/`](./android/). Il utilise une WebView pour reproduire l'expérience de la version web, tout en permettant une utilisation hors ligne grâce aux ressources intégrées dans l'application.
 
 - **Application Android :** [`android/`](./android/)
-- **APK :** [`PinataParadise.apk`](./android/releases/PinataParadise.apk)
+- **APK :** [`PinataParadise.apk`](./android/app/build/outputs/apk/debug/app-debug.apk)
 - **Projet Android Studio :** disponible dans le même dossier.
 - **Configuration minimale :** Android 8.0 (API 26).
 
