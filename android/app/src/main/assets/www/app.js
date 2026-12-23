@@ -255,8 +255,19 @@
   }
   function exportData() {
     const payload = {app:'PinataParadise',version:1,exportedAt:new Date().toISOString(),data:state};
-    const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-    const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`pinata-paradise-sauvegarde-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url);
+    const content = JSON.stringify(payload,null,2);
+    const filename = `pinata-paradise-sauvegarde-${new Date().toISOString().slice(0,10)}.json`;
+    if (window.AndroidFileBridge && typeof window.AndroidFileBridge.saveJson === 'function') {
+      window.AndroidFileBridge.saveJson(filename, content);
+      return;
+    }
+    const blob = new Blob([content],{type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast('Sauvegarde exportée.');
   }
   function importData(file) {
