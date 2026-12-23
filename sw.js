@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pinata-paradise-v12';
+const CACHE_NAME = 'pinata-paradise-v13';
 const APP_SHELL = ['./','./index.html','./styles.css','./data.js','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/garden-hero.webp'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
