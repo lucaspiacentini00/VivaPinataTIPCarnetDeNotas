@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌸 Piñata Paradise
+# 🌸 Piñata Paradise 🌱
 
 ### Ton carnet de jardin pour *Viva Piñata: Trouble in Paradise*
 
