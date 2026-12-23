@@ -43,9 +43,9 @@ L'interface est entièrement en français et s'adapte aux écrans de PC, tablett
 
 Piñata Paradise peut être utilisée comme un site web classique ou installée comme une application grâce à sa prise en charge PWA.
 
-1. Ouvre le site déployé dans un navigateur compatible.
+1. Ouvre [le site vercel.app](https://vivapinataassistant.vercel.app/) dans un navigateur compatible.
 2. Sur mobile, utilise l'option **Installer l'application** ou **Ajouter à l'écran d'accueil** lorsqu'elle est proposée.
-3. Sur ordinateur, utilise l'icône d'installation affichée dans la barre d'adresse du navigateur, si disponible.
+3. Sur ordinateur, utilise l'icône d'installation affichée dans la barre d'adresse du navigateur, si disponible (Google Chrome par exemple).
 
 L'interface et les données enregistrées localement restent accessibles hors ligne après le premier chargement et la mise en cache des ressources.
 
