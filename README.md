@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 # 🌸 Piñata Paradise 🌱
 
@@ -9,6 +9,7 @@ Une petite oasis pour suivre tes découvertes, organiser ton jardin et garder un
 <br>
 
 ![Application web progressive](https://img.shields.io/badge/PWA-installable-3f7654?style=for-the-badge)
+![Application Android](https://img.shields.io/badge/Android-disponible-3f7654?style=for-the-badge)
 ![Sans backend](https://img.shields.io/badge/backend-aucun-6f8b55?style=for-the-badge)
 ![Stockage local](https://img.shields.io/badge/données-locales-c69b45?style=for-the-badge)
 ![Langue](https://img.shields.io/badge/interface-français-527b9a?style=for-the-badge)
@@ -19,11 +20,13 @@ Une petite oasis pour suivre tes découvertes, organiser ton jardin et garder un
 
 ## 🍃 À propos
 
-**Piñata Paradise** est une application web progressive (PWA) non officielle, conçue comme un compagnon personnel pour *Viva Piñata: Trouble in Paradise*.
+**Piñata Paradise** est une application non officielle conçue comme un compagnon personnel pour *Viva Piñata: Trouble in Paradise*.
 
-Elle rassemble dans un seul endroit les outils utiles pour suivre les piñatas rencontrées, gérer les habitantes de ton jardin et consulter quelques informations pratiques. L'interface est entièrement en français et s'adapte aux écrans de PC, tablettes et téléphones.
+Disponible sous forme de site web progressif (PWA) et d'application Android, elle rassemble dans un seul endroit les outils utiles pour suivre les piñatas rencontrées, gérer les habitantes de ton jardin et consulter quelques informations pratiques.
 
-> 🌱 **Un jardin à ton image :** pas de compte, pas de serveur et pas de base de données. Ta progression reste enregistrée dans le navigateur de ton appareil.
+L'interface est entièrement en français et s'adapte aux écrans de PC, tablettes et téléphones.
+
+> 🌱 **Un jardin à ton image :** pas de compte, pas de serveur et pas de base de données distante. Ta progression reste enregistrée localement sur ton appareil.
 
 ## ✨ Fonctionnalités
 
@@ -36,7 +39,7 @@ Elle rassemble dans un seul endroit les outils utiles pour suivre les piñatas r
 | 📝 **Bloc-Notes** | Écrire des notes personnelles, enregistrées automatiquement. |
 | 💾 **Import / Export** | Exporter ta sauvegarde au format JSON ou importer une sauvegarde existante. |
 
-## 📱 Installation
+## 📱 Version web — Installation PWA
 
 Piñata Paradise peut être utilisée comme un site web classique ou installée comme une application grâce à sa prise en charge PWA.
 
@@ -44,49 +47,70 @@ Piñata Paradise peut être utilisée comme un site web classique ou installée 
 2. Sur mobile, utilise l'option **Installer l'application** ou **Ajouter à l'écran d'accueil** lorsqu'elle est proposée.
 3. Sur ordinateur, utilise l'icône d'installation affichée dans la barre d'adresse du navigateur, si disponible.
 
-L'interface et les données enregistrées localement restent accessibles hors ligne après le premier chargement et la mise en cache des ressources. **Les illustrations chargées depuis des sites externes peuvent toutefois nécessiter une connexion Internet.**
+L'interface et les données enregistrées localement restent accessibles hors ligne après le premier chargement et la mise en cache des ressources.
 
-## 📱 Version Android
+**Les illustrations chargées depuis des sites externes peuvent toutefois nécessiter une connexion Internet.**
 
-Piñata Paradise est également disponible sur Android !
+## 🤖 Version Android
 
-Le projet Android est disponible dans le dossier [`android/`](./android/). Il utilise une WebView pour reproduire l'expérience de la version web, tout en permettant une utilisation hors ligne grâce aux ressources intégrées dans l'application.
+Piñata Paradise est également disponible sous forme d'application Android !
 
-- **Application Android :** [`android/`](./android/)
-- **APK disponible ici:** [`app-debug.apk`](./android/app/build/outputs/apk/debug/app-debug.apk)
-- **Projet Android Studio :** disponible dans le même dossier.
+L'application est développée dans Android Studio et utilise une **WebView** pour afficher l'interface web existante. Elle intègre les ressources de l'application afin de permettre son utilisation hors ligne, sans dépendre de la disponibilité du site web.
+
+- **Projet Android Studio :** [`android/`](./android/)
+- **Télécharger l'APK :** [`app-debug.apk`](./android/app/build/outputs/apk/debug/app-debug.apk)
 - **Configuration minimale :** Android 8.0 (API 26).
 
-Pour installer l'application, téléchargez le fichier APK sur votre appareil Android et autorisez son installation.
+Pour installer l'application, télécharge le fichier APK sur ton appareil Android, ouvre-le et autorise l'installation depuis cette source si nécessaire.
 
-La version web reste accessible indépendamment de l'application Android.
+La version web reste indépendante de l'application Android et continue d'être déployée séparément.
 
 ## 🗂️ Structure du projet
 
+Le dépôt contient les deux versions de Piñata Paradise : la version web à la racine et le projet Android dans son propre dossier.
+
 ```text
-pinata-paradise-pwa/
+VivaPinataTIPCarnetDeNotas/
 ├── assets/
 │   ├── garden-hero.webp
 │   ├── icon-192.png
 │   ├── icon-512.png
 │   └── icon.svg
-├── app.js                  # Logique et interactions de l'application
-├── data.js                 # Données des espèces et informations du guide
-├── index.html              # Structure de l'application
-├── manifest.webmanifest    # Configuration PWA
-├── styles.css              # Styles et mise en page responsive
-├── sw.js                   # Cache et fonctionnement hors ligne
-├── vercel.json             # Configuration de déploiement Vercel
-└── README.md
+├── app.js
+├── data.js
+├── index.html
+├── manifest.webmanifest
+├── styles.css
+├── sw.js
+├── vercel.json
+├── README.md
+│
+└── android/
+    ├── app/
+    │   └── src/
+    │       └── main/
+    │           ├── assets/
+    │           │   └── www/       # Ressources web intégrées
+    │           ├── java/          # Code Android
+    │           ├── res/           # Ressources et icônes
+    │           └── AndroidManifest.xml
+    ├── releases/
+    │   └── PinataParadise.apk
+    ├── build.gradle.kts
+    ├── settings.gradle.kts
+    ├── gradle.properties
+    └── README.md
 ```
+
+Les fichiers générés automatiquement par Android Studio, comme `build/` et `.gradle/`, ne sont pas inclus dans le dépôt.
 
 ## 💾 Sauvegarde et données personnelles
 
-La progression, le jardin et les notes sont stockés dans le **localStorage** du navigateur.
+La progression, le jardin et les notes sont stockés localement dans le **localStorage** du navigateur ou dans le stockage associé à l'application.
 
 - Les données ne sont pas envoyées à un serveur par l'application.
 - Elles sont propres au navigateur et à l'appareil utilisés.
-- Effacer les données du site ou le stockage du navigateur peut supprimer ta progression.
+- Effacer les données du site ou le stockage de l'application peut supprimer ta progression.
 - Pense à utiliser régulièrement **Exporter mes données** pour conserver une sauvegarde JSON.
 - Pour retrouver ta progression sur un autre appareil, exporte le fichier JSON puis importe-le depuis cet autre appareil.
 
@@ -112,8 +136,8 @@ Ce projet n'est ni affilié à, ni sponsorisé par, ni approuvé par Rare ou Mic
 
 <div align="center">
 
-Fait par et pour pour les amoureux de *Viva Piñata*.
+Fait par & pour les amoureux de *Viva Piñata*.
 
-**Bon jardinage !**
+**Bon jardinage !** 🌱
 
 </div>
