@@ -46,6 +46,21 @@ Piñata Paradise peut être utilisée comme un site web classique ou installée 
 
 L'interface et les données enregistrées localement restent accessibles hors ligne après le premier chargement et la mise en cache des ressources. **Les illustrations chargées depuis des sites externes peuvent toutefois nécessiter une connexion Internet.**
 
+## 📱 Version Android
+
+Piñata Paradise est également disponible sur Android !
+
+Le projet Android est disponible dans le dossier [`android/`](./android/). Il utilise une WebView pour reproduire l'expérience de la version web, tout en permettant une utilisation hors ligne grâce aux ressources intégrées dans l'application.
+
+- **Application Android :** [`android/`](./android/)
+- **APK :** [`PinataParadise.apk`](./android/releases/PinataParadise.apk)
+- **Projet Android Studio :** disponible dans le même dossier.
+- **Configuration minimale :** Android 8.0 (API 26).
+
+Pour installer l'application, téléchargez le fichier APK sur votre appareil Android et autorisez son installation.
+
+La version web reste accessible indépendamment de l'application Android.
+
 ## 🗂️ Structure du projet
 
 ```text
